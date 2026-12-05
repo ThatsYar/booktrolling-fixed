@@ -3,14 +3,17 @@ package com.terriblefriends.booktrolling;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.mojang.logging.LogUtils;
+import java.io.*;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 
-import java.io.*;
-
 public class Config {
+
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final File file = new File(FabricLoader.getInstance().getConfigDir().toFile(), "booktrolling.json");
+    private static final File file = new File(
+        FabricLoader.getInstance().getConfigDir().toFile(),
+        "booktrolling.json"
+    );
     private static Config INSTANCE = new Config();
 
     public boolean itemSizeDebugRawSizes = false;
@@ -27,10 +30,21 @@ public class Config {
             INSTANCE = gson.fromJson(reader, Config.class);
         } catch (Exception e) {
             if (file.exists()) {
-                LOGGER.error("BookTrolling could not load the config! Using defaults.", e);
+                LOGGER.error(
+                    "BookTrolling could not load the config! Using defaults.",
+                    e
+                );
             } else {
-                LOGGER.info("BookTrolling could not find a config, so we're creating a new one.");
+                LOGGER.info(
+                    "BookTrolling could not find a config, so we're creating a new one."
+                );
             }
+        }
+        if (INSTANCE == null) {
+            INSTANCE = new Config();
+        }
+        if (INSTANCE.autoTitle == null) {
+            INSTANCE.autoTitle = "BookTrolling™ by Captain_S0L0";
         }
     }
 
@@ -38,7 +52,6 @@ public class Config {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
         try (FileWriter writer = new FileWriter(file)) {
-
             gson.toJson(INSTANCE, writer);
         } catch (IOException e) {
             LOGGER.error("BookTrolling failed to save the config!", e);

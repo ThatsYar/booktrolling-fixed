@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "booktrolling",
+  "version": "${version}",
+  "name": "Booktrolling",
+  "description": "Mod to generate a chunk ban easily!",
+  "authors": ["CaptainS0l0", "MaximumG9", "schoeneBiene"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/booktrolling/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["com.terriblefriends.booktrolling.BookTrolling"]
+  },
+  "mixins": ["booktrolling.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.10",
+    "minecraft": "26.2.X"
+  }
+}
